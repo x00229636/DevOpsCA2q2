@@ -8,7 +8,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Bash Syntax & ShellCheck Linter
-        run: |
+        run: 
+          on:
+            push:
+              branches: [BASH-CI]
+              paths: ['hello.sh']
+|
           # Find all .sh files in the repo and check each one
           find . -name "*.sh" -type f | while read -r script; do
             echo "Checking $script..."
